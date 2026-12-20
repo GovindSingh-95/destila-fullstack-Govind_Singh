@@ -1,0 +1,12 @@
+1. Install backend dependencies:
+cd "d:\Projects\Destelia\Destila_FullStack_Takehome\Destila_FullStack_Takehome\app\backend"
+pip install -r requirements.txt
+
+2. Install and build frontend:
+cd "d:\Projects\Destelia\Destila_FullStack_Takehome\Destila_FullStack_Takehome\app\frontend"
+npm install --no-audit --no-fund
+npm run build   # runs tsc && vite build
+
+3. Start the server:
+cd D:\Projects\Destelia\Destila_FullStack_Takehome\Destila_FullStack_Takehome\app
+.\start.bat

@@ -1,0 +1,16 @@
+DESTILA TAKE-HOME SUBMISSION (Full Stack)
+Fill in every line. Rename this whole folder to:  
+
+Full name           : Govind B. Singh
+Email               : govind.s9551@gmail.com
+Phone               : 8788414070
+City                : Bengaluru
+
+GitHub repo link    :   (name it destila-fullstack-firstname-lastname; keep data/ out of it)
+Code                :   put all the code you wrote in this folder as 08_code.zip
+One command to run your app : 3rd cmd in starting.txt
+Your November back-test result (one line) : Predicted 9.9% of November's plan buildable on 1 Nov vs 46.0% actually built (36 points too low), because one part with no POs (RM-SCR-0408) caps the whole month; supplying it alone predicts 48.7%
+
+Hours spent (honest): 15-20 hrs (didn't count just did my work)
+AI tools used       : Claude for code verification and as an external metric decider
+

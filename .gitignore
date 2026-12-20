@@ -1,0 +1,19 @@
+# Data (factory CSV extracts) — never publish
+../data/
+/data/
+
+# App runtime artifacts
+destila.db
+__pycache__/
+*.pyc
+.env
+.backend_env/
+
+# Frontend
+frontend/node_modules/
+frontend/dist/
+frontend/.vite/
+
+# OS
+.DS_Store
+Thumbs.db

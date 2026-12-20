@@ -1,0 +1,43 @@
+# Preferred one-command start when Docker is available:
+#   docker compose up
+# Then open http://localhost:8000
+#
+# Falls back gracefully: this repo also runs with `./start.sh` / `.\start.bat`
+# (SQLite, no Docker) — used in environments without Docker.
+
+version: "3.8"
+services:
+  db:
+    image: postgres:15-alpine
+    environment:
+      POSTGRES_DB: destila
+      POSTGRES_USER: destila
+      POSTGRES_PASSWORD: destila
+    ports:
+      - "5432:5432"
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+
+  backend:
+    build: ./backend
+    depends_on:
+      - db
+    environment:
+      DATABASE_URL: postgresql+psycopg2://destila:destila@db:5432/destila
+      DATA_DIR: /data
+    ports:
+      - "8000:8000"
+    volumes:
+      - ../data:/data:ro
+    command: sh -c "pip install -q -r requirements.txt && python app/etl.py && python -m uvicorn app.main:app --host 0.0.0.0 --port 8000"
+
+  frontend:
+    build: ./frontend
+    ports:
+      - "5173:5173"
+    environment:
+      VITE_API_BASE: http://localhost:8000
+    command: sh -c "npm install --no-audit --no-fund && npm run dev -- --host"
+
+volumes:
+  pgdata:
